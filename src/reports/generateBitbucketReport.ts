@@ -1,6 +1,6 @@
-import { type BitbucketPullRequest } from "../types/BitbucketResponse";
+import { type BitbucketPullRequestWithRepo } from "../client/bitbucket.client";
 
-export function generate_bitbucket_report(prs: BitbucketPullRequest[]): string {
+export function generate_bitbucket_report(prs: BitbucketPullRequestWithRepo[]): string {
   const week_of = new Date().toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -24,10 +24,10 @@ export function generate_bitbucket_report(prs: BitbucketPullRequest[]): string {
 
     const pr_link = `<${pr.links.html.href}|#${pr.id}>`;
 
-    return (
-      `• *${pr_link}* — ${pr.title}\n` +
-      `   By ${pr.author.display_name} · merged ${merged_on} · ${turnaround_hours}h open`
-    );
+return (
+  `• *${pr_link}* [${pr.repo_slug}] — ${pr.title}\n` +
+  `   By ${pr.author.display_name} · merged ${merged_on} · ${turnaround_hours}h open`
+);
   });
 
   const avg_turnaround = Math.round(
